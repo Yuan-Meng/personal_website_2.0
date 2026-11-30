@@ -28,7 +28,7 @@ Three weeks later, a team at Pinterest published a paper similar in spirit, wher
 
 Taken at face value, the two results seem contradictory --- is letting an LLM directly edit model weights a fad, or a promising new direction? Why did Pinterest's edits hold up in online A/B when MIT's result was written off as hype? In this post, let's review what each paper did, how each measured its gains, and when this trick might be worth a try 👀.
 
-# What Did the Two Papers Actually Do?
+# A Closer Look at MIT vs. Pinterest Works
 
 ## MIT: Weight-Space Programming on Another LLM
 
@@ -56,47 +56,53 @@ Follow-up works have shed more light on these findings:
 - **Turning thinking off removes more loops than the edit**: In [Belkin's runs](https://www.lesswrong.com/posts/PD8Hmzro4N3piJSMP/a-closer-look-at-sparks-of-weight-space-programming), the unedited model's loop rate is 87.0% with thinking on and 4.5% with thinking off, vs. 29.5% with Astra's edit.
 - **"Reading" may be shallower than it sounds**: An [audit](https://arxiv.org/abs/2611.08070) of zero-shot weight reading by a different LLM, Claude Opus 5.5, on small CNNs found it's better described as "local arithmetic plus dataset priors" than as tracing a computation through the network.
 
-## Pinterest: Weight Coding on Production Retrieval Models
+## Pinterest: Weight Coding on Prod Retrieval Models
 
 The Pinterest paper makes a much humbler claim: you can keep *evolving* a production recommender after training by having an agent propose weight edits and letting an evaluator decide which ones stay.
 
-**The setup**: The agent is Opus 5.5 with max thinking in a sandboxed shell, with access to the production code, training platform, and model artifacts. Engineers set the goals and approve what ships. The main target is the 147M-parameter two-tower retriever for Image Search. On the query side, 35 tokens (user, query Pin, context) go through a two-layer [DHEN](https://arxiv.org/abs/2203.11014) --- each layer sums a couple of interaction branches (attention, MLP, [MaskNet](https://arxiv.org/abs/2102.07619)) with a shortcut, then applies LayerNorm --- followed by a final MLP with three L2-normalized output heads. Query and Pin embeddings are scored by cosine similarity.
+**The setup**: The agent is Opus 5.5 (with Max thinking) in a sandboxed shell, with access to production code, the training platform, and model artifacts. Engineers set the goals and approve what ships. The main target is the 147M-parameter two-tower retriever for Image Search. On the query side, 35 tokens (user, query Pin, context) go through a two-layer [DHEN](https://arxiv.org/abs/2203.11014), in which each layer sums a couple of interaction branches (attention, MLP, [MaskNet](https://arxiv.org/abs/2102.07619)) with a shortcut and applies LayerNorm, followed by a final MLP with three L2-normalized output heads. Query and Pin embeddings are scored by cosine similarity.
 
-{{< figure src="https://www.dropbox.com/scl/fi/iw8lh98jzbip40fj2ojvk/Screenshot-2026-11-30-at-12.43.06-PM.png?rlkey=12mi3bwuq9xh3eazfenbdqonb&st=om3edud1&raw=1" caption="Blah." caption="Pinterest's Image Search two-tower retriever (a) and the five kinds of edit sites in the query tower's DHEN (b): LayerNorm gains, offsets, branch outputs, the token-mixing shortcut, and the steerable head bias." width="1800">}}
+{{< figure src="https://www.dropbox.com/scl/fi/iw8lh98jzbip40fj2ojvk/Screenshot-2026-11-30-at-12.43.06-PM.png?rlkey=12mi3bwuq9xh3eazfenbdqonb&st=om3edud1&raw=1" caption="Pinterest's Image Search two-tower retriever (a) and the five kinds of edit sites in the query tower's DHEN (b): LayerNorm gains, offsets, branch outputs, the token-mixing shortcut, and the steerable head bias." width="1800">}}
 
-**The loop**: scan 👉 filter 👉 edit or search 👉 validate.
+**The agentic loop**: scan 👉 filter 👉 edit or search 👉 validate.
 
-1. **Scan**: Try simple edit primitives (rescale, reset, remove, compress, interpolate, steer) on one module group at a time --- 1,258 edits across 130 module groups in the first pass.
+1. **Scan**: Try simple edit primitives (rescale, reset, remove, compress, interpolate, steer) on one module group at a time, leading to 1,258 edits across 130 module groups in the first pass.
 2. **Filter**: Drop any edit whose effect flips sign on held-out data.
-3. **Edit or search**: When the agent has a hypothesis about *where* to edit but not *what value* to use, it launches an evolution strategy to search through a few thousand scalars for improvements.
+3. **Edit or search**: When the agent has a hypothesis about *where* to edit but not *what value* to use, it launches an evolution strategy to search through a few thousand scalars find the best value(s).
 4. **Validate**: Score the survivors on held-out days that "never guide iteration", then let engineers decide what goes to A/B.
 
-What makes this affordable is an edit-evaluate engine that the agent built for itself: run the production model once on the eval data, cache embeddings and intermediate outputs, then for each candidate rewrite parameters in GPU memory and recompute only what sits downstream. Forward passes only. In total, the agent scored 2,000+ edit configs and about 190,000 search candidates, and the best model cost roughly a quarter of the GPU hours of the regular fine-tune.
+What makes the loop affordable is an edit-evaluate engine that the agent built for itself: run the production model once on the eval data, cache embeddings and intermediate outputs, and then for each candidate, rewrite parameters in GPU memory and recompute only what sits downstream. Forward passes only. In total, the agent scored 2,000+ edit configs and about 190,000 search candidates, and the best model cost roughly a quarter of GPU hours of regular fine-tuning.
 
-**What got edited**: Every reported gain comes from the query tower. The encoders and the item tower are left alone by the agent.
+**What got edited**: The scan covers both towers, but the edits that pay off cluster in the query tower's DHEN and its output heads. None of the edits the paper builds on touch the encoders or the item tower.
 
-- **LayerNorm gain (L0)**: Sets how much the shortcut-carried tokens count against later branches. The trained gains ended up below their initial values, and resetting the L0 gain even lowers last-day *training* loss, from 1.300 to 1.015.
-- **LayerNorm offset (L1)**: A vector shared by every query, which pulls retrieval toward hub Pins. Resetting it together with the L0 gain changes just 128 values and adds 10.1 points of recall@10.
-- **Token-mixing matrices**: Weights that mix the 35 query-side tokens. Searching their 2,064 values adds 13.7 points; the search flattened token shares rather than changing their overall magnitude.
-- **Branch output projections**: On/off switches for the learned interaction branches. Zeroing all four *adds* 6.1 points, i.e., the trained branches were costing this metric.
-- **Retrieval head bias**: Adding the direction from the non-fresh to the fresh mean Pin embedding boosts fresh Pins. A single scalar moves the fresh share of the top 10 anywhere between 2% and 70%.
-- **Head interpolation**: Mixing in 20% of another head's weights blends two objectives.
+{{< figure src="https://www.dropbox.com/scl/fi/3mcgj3imh4337v3ohmil7/Screenshot-2026-11-30-at-2.54.01-PM.png?rlkey=d0j3oos8bsps0zm48kn11kjii&st=ynoduxyp&raw=1" caption="Six edit sites of Pinterest's agentic loop for the image retrieval model." width="1800">}}
 
 
-{{< figure src="https://www.dropbox.com/scl/fi/tmt1ps0jstnuzvskyk2b3/Screenshot-2026-11-30-at-12.43.20-PM.png?rlkey=t57m57il5o80au867jhkpeccy&st=6amw1u5a&raw=1" caption="Blah." caption="One edit at a time: most of the 1,258 single edits do nothing or hurt (a), but turning LayerNorm gains up (b), turning branches and the shared offset down (c), and spreading out token shares (d) all lift recall@10." width="1800">}}
+| Edit site | What it changes | Example edit |
+|---|---|---|
+| **LayerNorm gain** | How loud a layer's output is next to what gets added after it (later branches, shared offsets) | Reset L0's gain to 1 (trained value ≈0.36): last-day *training* loss drops from 1.300 to 1.015 |
+| **LayerNorm offset** | A vector added to every query alike, which can pull retrieval toward hub Pins | Reset L1's offset together with L0's gain: just 128 values, +10.1 points of recall@10 |
+| **Branch output projection** | The on/off switch of a learned interaction branch (attention, MLP, MaskNet) | Zero all four, leaving only token mixing and LayerNorms: +6.1 points, so the trained branches were costing this metric |
+| **Token-mixing matrices** | How much each query-side token counts, e.g., L0's shortcut mixes 35 tokens into 16 | Search all 2,064 values in the five matrices: +13.7 points, with token shares spread more evenly |
+| **Head bias** | A vector shared by the three output heads; shifting it tilts every query the same way | Add the direction from the non-fresh to the fresh mean Pin embedding: one scalar moves the fresh share of the top 10 between 2% and 70% |
+| **Head weights** | The retrieval head's own projection | Mix in 20% of another trained head's weights (one piece of a +8.8-point edit) |
 
-The wildest experiment: re-initialize the entire 13.6M-parameter DHEN *at random*, search only 2,448 mixing and LayerNorm values, and the model still beats production by 9.8 points. The knowledge sits in the encoders and the item index; the edits change how it's combined.
 
-**How the gain was measured**: Offline, the metric is recall@10 against a fixed corpus. The agent iterates on a dev day, filter days weed out unstable edits, and held-out days give the final number: about +15 points, or {{< sidenote "+24% relative" >}}The paper is slightly inconsistent here: the abstract says 15.0 points on held-out days, while Section 4.4.3 reports 15.0 on the production evaluator and 15.7 on held-out days.{{< /sidenote >}}, for the best combination of edits. Online, each arm got about 10M users for about a week on the main two-tower retrieval source. Six "all-engagement" arms raised closeups per impression, and the online lift tracked the offline recall gain with a Pearson correlation of 0.97. Three save-oriented arms raised saves per user by 8.4% to 10.7%.
+{{< figure src="https://www.dropbox.com/scl/fi/tmt1ps0jstnuzvskyk2b3/Screenshot-2026-11-30-at-12.43.20-PM.png?rlkey=t57m57il5o80au867jhkpeccy&st=6amw1u5a&raw=1" caption="One edit at a time: most of the 1,258 single edits do nothing or hurt (a), but turning LayerNorm gains up (b), turning branches and the shared offset down (c), and spreading out token shares (d) all lift recall@10." width="1800">}}
 
-**The fine print**:
+The wildest experiment: re-initialize the entire 13.6M-parameter DHEN *at random*, search only 2,448 mixing and LayerNorm values, and the model still beats production by 9.8 points. This result suggests that the retrieval model's knowledge mainly sits in the encoders, the output head, and the item index --- the query token presentations, the task heads, and the Pin embeddings were already good, so the edits mainly change how the encoder's outputs are combined, by modifying mixing matrices to set how much each token counts and LayerNorm values to set how much each path (shortcut vs. branches) counts.
 
-- **Nobody isolated the agent**: There's no control with random edits, an automated scan, or plain evolution strategies, and fine-tuning shows up only as a GPU-cost comparison, never a recall comparison.
-- **Online wins come with trade-offs**: The saves numbers are source-level, and those arms lost 14.6% to 24.9% of long clicks. Several all-engagement arms lost saves and fresh share.
-- **Edits are fragile**: 23% of edits that moved dev-day recall by more than a point flipped sign on another day, and searched edits gave back 4.5 points on average from dev to held-out days.
-- **Gains shrink elsewhere**: The same recipe yields +2.31 pp unordered recall@1 on [PinRec](https://arxiv.org/abs/2504.10507), Pinterest's generative retriever, and +0.53% utility NDCG on the 1.37B-parameter ranker.
+Offline gains are measured by recall@10 against a fixed corpus. The agent iterates on a dev day, weeds out unstable edits on separate filter days, and evaluates the survivors on held-out days. The best combo of edits resulted in a ~15-point recall@10 gain. In online A/B tests, closeup lifts across all six all-engagement arms tracked their offline recall gains with a Pearson correlation of 0.97. Three save-oriented arms raised saves per user from the edited source by 8.4% to 10.7%.
 
-# Why Is Pinterest's Work Effective?
+Some caveats about this paper:
+
+- **Was the agent necessary?** There's no control with random edits or plain evolution strategies for value research. The paper compares GPU hours against fine-tuning, but not recall@10.
+- **Online gains come with trade-offs**: The save-oriented arms lost 14.6% to 24.9% of long clicks. Five of the six all-engagement arms came in below production on saves (by up to 3.9%), and three on fresh share (by up to 12.3%). All is not perfect.
+- **Edits are fragile**: 23% of edits that moved dev day recall@10 by more than a point flipped sign on another day, and the searched edits regressed by 4.5 points on average from dev to held-out days, even though they still beat production there.
+- **Edits don't transfer**: The same recipe only yields +2.31 pp unordered recall@1 on [PinRec](https://arxiv.org/abs/2504.10507), Pinterest's generative retriever, and +0.53% utility NDCG on a 1.37B-parameter ranker. The LayerNorm gain reset that helped the retrieval model *hurts* both.
+
+
+# What Makes Pinterest's Weight Coding Effective
 
 Here are the two side by side:
 
