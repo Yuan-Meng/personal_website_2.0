@@ -4,6 +4,7 @@ date: "2021-11-12"
 math: true
 categories: ["causal inference", "quasi-experiment"]
 toc: true
+aliases: ["/posts/causality/"]
 ---
 
 What do you see? 👀

@@ -27,6 +27,9 @@
 {{ if fileExists "static/images/favicon.png" -}}
   <link rel="icon" type="image/png" href="/images/favicon.png" />
 {{ end -}}
+{{ if fileExists "static/favicon.ico" -}}
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" />
+{{ end -}}
 {{ template "_internal/opengraph.html" . }}
 {{ template "_internal/schema.html" . }}
 {{ template "_internal/twitter_cards.html" . }}
