@@ -157,6 +157,10 @@
       ],
       "out": []
     },
+    "/posts/llm_weights_editing/": {
+      "in": [],
+      "out": []
+    },
     "/posts/ltr/": {
       "in": [
         "/posts/seq_user_modeling/",
@@ -404,6 +408,11 @@
       "section": "posts",
       "title": "Is Human Vision More like CNN or Vision Transformer?"
     },
+    "/posts/llm_weights_editing/": {
+      "permalink": "/posts/llm_weights_editing/",
+      "section": "posts",
+      "title": "Pinterest Weight Coding vs MIT Weight-Space Programming"
+    },
     "/posts/ltr/": {
       "permalink": "/posts/ltr/",
       "section": "posts",
@@ -457,7 +466,7 @@
     "/posts/reasoning_models/": {
       "permalink": "/posts/reasoning_models/",
       "section": "posts",
-      "title": "How Does a Recommendation Model Benefit from Reasoning?"
+      "title": "What Does a Recommendation Model Get from Reasoning?"
     },
     "/posts/seq_user_modeling/": {
       "permalink": "/posts/seq_user_modeling/",

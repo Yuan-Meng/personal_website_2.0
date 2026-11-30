@@ -1,12 +1,12 @@
 ---
 title: "What Does a Recommendation Model Get from Reasoning?"
-date: 2026-10-11
+date: 2026-11-06
 math: true
 categories: ["recommender systems", "reasoning models"]
 toc: true
 ---
 
-One night, I got a baffling message from a friend: "Don't go to that restaurant!" Turns out she'd tried a new place from a Xiaohongshu post I had forwarded to her, and it was terrible. "Oh, I wasn't recommending it," I explained. "Then what *was* your intent?" she asked. "I was scrolling my feed before bed and forwarded the first new place I saw. There was no thought behind it." "Well," she joked, "I guess I was a shitty reasoning model that made up all that intent."
+One night, I got a baffling message from a friend: "Don't go to that restaurant!" She'd tried a new place from a Xiaohongshu post I'd forwarded to her the day before, and it was terrible. "Oh, I wasn't recommending it," I explained. "Then what *was* your intent?" she asked. "I was scrolling my feed before bed and saw a new place we never went to. I didn't think of going or recommending it." "Well," she joked, "I was a shitty reasoning model that made up all that intent."
 
 Like any human behavior, engagements with recommender systems are noisy --- my sleepy tap "tricked" my friend as if it were a well-reasoned recommendation. A reasoning model may "see through" the intent behind a behavior and recommend one's heart's desire, or it might just conjure something out of nothing. How can recommender systems benefit from reasoning? If not out of the box, how do we steer a recommender model toward reasoning that's actually useful?
 
