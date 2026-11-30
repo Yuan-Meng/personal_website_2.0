@@ -13,6 +13,7 @@
     Recommender systems | Yuan Meng
 </title>
   <meta name="description" content="Yuan&#39;s musings about machine learning, human learning, and career reflections." />
+<link rel="icon" href="/favicon.ico" />
 <meta property="og:url" content="http://localhost:1313/categories/recommender-systems/">
   <meta property="og:site_name" content="Yuan Meng">
   <meta property="og:title" content="Recommender systems">
@@ -97,19 +98,19 @@
           <header>
             <h3 class="text-lg font-semibold leading-none">
               <a
-                href="/posts/llm_weights_editing/"
+                href="/posts/llm_weight_editing/"
                 class="underline decoration-slate-300 decoration-2 underline-offset-4 hover:decoration-inherit"
-                >Pinterest Weight Coding vs MIT Weight-Space Programming</a
+                >Direct Weight Editing by LLMs: Black Magic or the Future?</a
               >
             </h3><time class="text-sm italic leading-5 opacity-80" datetime="2026-11-30T00:00:00&#43;00:00"
               >November 30, 2026</time
             >
           </header>
 
-          <div class="text-sm"><h2 id="tldr" class="scroll-mt-8 group">
-  TL;DR
+          <div class="text-sm"><h2 id="when-one-model-operates-on-another" class="scroll-mt-8 group">
+  When One Model Operates on Another
   
-    <a href="#tldr"
+    <a href="#when-one-model-operates-on-another"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -131,7 +132,28 @@
     </a>
   
 </h2>
-<p>Pinterest&rsquo;s edits are more meaningful and more effective than MIT&rsquo;s. Each edited parameter has a known role in a cosine retrieval model, and measured recall decides its value. MIT&rsquo;s edit is one fix to one pathology in a small language model, chosen by the LLM from at most 50 rounds of feedback.</p></div>
+<!-- TODO: figure of Vision repairing himself -->
+<p>In Marvel&rsquo;s <em>VisionQuest</em>, Vision carries five of Tony Stark&rsquo;s old AIs around in his head &mdash; J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., DUM-E, and U <span class="sidenote">
+  <input
+    aria-label="Show sidenote"
+    type="checkbox"
+    id="sidenote-checkbox-01"
+    class="sidenote-checkbox hidden"
+  />
+  <label
+    tabindex="0"
+    role="mark"
+    aria-details="sidenote-01"
+    for="sidenote-checkbox-01"
+    class="sidenote-mark"
+    >(six with Ultron)</label
+  >
+  <small id="sidenote-01" class="sidenote-content">
+    <span class="sr-only"> (sidenote: </span>Ultron lives in there too, but as a prisoner, so I'm not counting him as support staff.<span class="sr-only">)</span>
+  </small>
+</span>
+. Each has a day job in his &ldquo;Mindspace&rdquo;, from security to general maintenance to tactical ops, and Vision can call on them to repair damage, pick up new abilities, or reason more deeply than he could alone. A mind that gets patched by other AIs living inside it &mdash; it all sounds like black magic.</p>
+<p>Then on November 2, a <a href="https://rikiyat.github.io/blog/weight-space-programming/">blogpost</a> from MIT CSAIL made the rounds with a claim that isn&rsquo;t too far off. The authors handed GPT-6 Astra the weights of a small open model, Qwen3.5-0.8B, and asked it to make the model better at math without any training. Astra traced Qwen&rsquo;s habit of thinking in circles to a single direction in two MLP layers, hand-edited 0.016% of the weights, and MATH-500 accuracy jumped from 7.9% to 48.1%. The authors called this <em>Weight-Space Programming</em> and predicted that network weights will soon be natively optimized by LLMs that reason about them.</p></div>
         </article>
       </li>
       <li class="mb-6">

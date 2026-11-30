@@ -4,9 +4,9 @@
   <url>
     <loc>http://localhost:1313/categories/</loc>
   </url><url>
-    <loc>http://localhost:1313/categories/large-language-models/</loc>
+    <loc>http://localhost:1313/posts/llm_weight_editing/</loc>
   </url><url>
-    <loc>http://localhost:1313/posts/llm_weights_editing/</loc>
+    <loc>http://localhost:1313/categories/large-language-models/</loc>
   </url><url>
     <loc>http://localhost:1313/posts/</loc>
   </url><url>

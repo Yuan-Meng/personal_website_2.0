@@ -10,32 +10,41 @@
 <meta name="language" content="en" />
 <meta name="viewport" content="width=device-width" />
 <title>
-    Direct LLM Weight Editing: Black Magic or the Future? | Yuan Meng
+    Direct Weight Editing by LLMs: Black Magic or the Future? | Yuan Meng
 </title>
-  <meta name="description" content="vision repairing himself
-TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. Each edited parameter has a known role in a cosine retrieval model, and measured recall decides its value. MIT’s edit is one fix to one pathology in a small language model, chosen by the LLM from at most 50 rounds of feedback." />
+  <meta name="description" content=" When One Model Operates on Another In Marvel’s VisionQuest, Vision carries five of Tony Stark’s old AIs around in his head — J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., DUM-E, and U (six with Ultron) (sidenote: Ultron lives in there too, but as a prisoner, so I&#39;m not counting him as support staff.) . Each has a day job in his “Mindspace”, from security to general maintenance to tactical ops, and Vision can call on them to repair damage, pick up new abilities, or reason more deeply than he could alone. A mind that gets patched by other AIs living inside it — it all sounds like black magic.
+Then on November 2, a blogpost from MIT CSAIL made the rounds with a claim that isn’t too far off. The authors handed GPT-6 Astra the weights of a small open model, Qwen3.5-0.8B, and asked it to make the model better at math without any training. Astra traced Qwen’s habit of thinking in circles to a single direction in two MLP layers, hand-edited 0.016% of the weights, and MATH-500 accuracy jumped from 7.9% to 48.1%. The authors called this Weight-Space Programming and predicted that network weights will soon be natively optimized by LLMs that reason about them.
+The pushback came within a day. Matthew Honnibal pointed out that the no-tools, weights-only setting applied to toy networks, not to the Qwen result. Sean Goedecke argued that nothing here is superhuman. Mikhail Belkin’s group showed that the magic edit is activation steering in disguise. And a survey of the first 70 follow-up reports found that simply turning off Qwen’s thinking mode recovers 94% of the gain, no weights changed. The hype cooled about as fast as it had heated up.
+About three weeks later, Pinterest published Weight Coding, where an Opus 5.5 agent directly edits the weights of a production two-tower retrieval model. No backprop on the target model, yet offline recall@10 went up by about 15 points, and week-long A/B tests showed real engagement lifts (e.g., &#43;8.4% to &#43;10.7% saves per user from the edited retrieval source)." />
+<link rel="icon" href="/favicon.ico" />
 <meta property="og:url" content="http://localhost:1313/posts/llm_weights_editing/">
   <meta property="og:site_name" content="Yuan Meng">
-  <meta property="og:title" content="Direct LLM Weight Editing: Black Magic or the Future?">
-  <meta property="og:description" content="vision repairing himself
-TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. Each edited parameter has a known role in a cosine retrieval model, and measured recall decides its value. MIT’s edit is one fix to one pathology in a small language model, chosen by the LLM from at most 50 rounds of feedback.">
+  <meta property="og:title" content="Direct Weight Editing by LLMs: Black Magic or the Future?">
+  <meta property="og:description" content="When One Model Operates on Another In Marvel’s VisionQuest, Vision carries five of Tony Stark’s old AIs around in his head — J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., DUM-E, and U (six with Ultron) (sidenote: Ultron lives in there too, but as a prisoner, so I&#39;m not counting him as support staff.) . Each has a day job in his “Mindspace”, from security to general maintenance to tactical ops, and Vision can call on them to repair damage, pick up new abilities, or reason more deeply than he could alone. A mind that gets patched by other AIs living inside it — it all sounds like black magic.
+Then on November 2, a blogpost from MIT CSAIL made the rounds with a claim that isn’t too far off. The authors handed GPT-6 Astra the weights of a small open model, Qwen3.5-0.8B, and asked it to make the model better at math without any training. Astra traced Qwen’s habit of thinking in circles to a single direction in two MLP layers, hand-edited 0.016% of the weights, and MATH-500 accuracy jumped from 7.9% to 48.1%. The authors called this Weight-Space Programming and predicted that network weights will soon be natively optimized by LLMs that reason about them.
+The pushback came within a day. Matthew Honnibal pointed out that the no-tools, weights-only setting applied to toy networks, not to the Qwen result. Sean Goedecke argued that nothing here is superhuman. Mikhail Belkin’s group showed that the magic edit is activation steering in disguise. And a survey of the first 70 follow-up reports found that simply turning off Qwen’s thinking mode recovers 94% of the gain, no weights changed. The hype cooled about as fast as it had heated up.
+About three weeks later, Pinterest published Weight Coding, where an Opus 5.5 agent directly edits the weights of a production two-tower retrieval model. No backprop on the target model, yet offline recall@10 went up by about 15 points, and week-long A/B tests showed real engagement lifts (e.g., &#43;8.4% to &#43;10.7% saves per user from the edited retrieval source).">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2026-11-30T00:00:00+00:00">
 
 
-  <meta itemprop="name" content="Direct LLM Weight Editing: Black Magic or the Future?">
-  <meta itemprop="description" content="vision repairing himself
-TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. Each edited parameter has a known role in a cosine retrieval model, and measured recall decides its value. MIT’s edit is one fix to one pathology in a small language model, chosen by the LLM from at most 50 rounds of feedback.">
+  <meta itemprop="name" content="Direct Weight Editing by LLMs: Black Magic or the Future?">
+  <meta itemprop="description" content="When One Model Operates on Another In Marvel’s VisionQuest, Vision carries five of Tony Stark’s old AIs around in his head — J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., DUM-E, and U (six with Ultron) (sidenote: Ultron lives in there too, but as a prisoner, so I&#39;m not counting him as support staff.) . Each has a day job in his “Mindspace”, from security to general maintenance to tactical ops, and Vision can call on them to repair damage, pick up new abilities, or reason more deeply than he could alone. A mind that gets patched by other AIs living inside it — it all sounds like black magic.
+Then on November 2, a blogpost from MIT CSAIL made the rounds with a claim that isn’t too far off. The authors handed GPT-6 Astra the weights of a small open model, Qwen3.5-0.8B, and asked it to make the model better at math without any training. Astra traced Qwen’s habit of thinking in circles to a single direction in two MLP layers, hand-edited 0.016% of the weights, and MATH-500 accuracy jumped from 7.9% to 48.1%. The authors called this Weight-Space Programming and predicted that network weights will soon be natively optimized by LLMs that reason about them.
+The pushback came within a day. Matthew Honnibal pointed out that the no-tools, weights-only setting applied to toy networks, not to the Qwen result. Sean Goedecke argued that nothing here is superhuman. Mikhail Belkin’s group showed that the magic edit is activation steering in disguise. And a survey of the first 70 follow-up reports found that simply turning off Qwen’s thinking mode recovers 94% of the gain, no weights changed. The hype cooled about as fast as it had heated up.
+About three weeks later, Pinterest published Weight Coding, where an Opus 5.5 agent directly edits the weights of a production two-tower retrieval model. No backprop on the target model, yet offline recall@10 went up by about 15 points, and week-long A/B tests showed real engagement lifts (e.g., &#43;8.4% to &#43;10.7% saves per user from the edited retrieval source).">
   <meta itemprop="datePublished" content="2026-11-30T00:00:00+00:00">
-  <meta itemprop="wordCount" content="929">
+  <meta itemprop="wordCount" content="3958">
   <meta itemprop="keywords" content="Recommender systems,Large language models">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Direct LLM Weight Editing: Black Magic or the Future?">
-  <meta name="twitter:description" content="vision repairing himself
-TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. Each edited parameter has a known role in a cosine retrieval model, and measured recall decides its value. MIT’s edit is one fix to one pathology in a small language model, chosen by the LLM from at most 50 rounds of feedback.">
+  <meta name="twitter:title" content="Direct Weight Editing by LLMs: Black Magic or the Future?">
+  <meta name="twitter:description" content="When One Model Operates on Another In Marvel’s VisionQuest, Vision carries five of Tony Stark’s old AIs around in his head — J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., DUM-E, and U (six with Ultron) (sidenote: Ultron lives in there too, but as a prisoner, so I&#39;m not counting him as support staff.) . Each has a day job in his “Mindspace”, from security to general maintenance to tactical ops, and Vision can call on them to repair damage, pick up new abilities, or reason more deeply than he could alone. A mind that gets patched by other AIs living inside it — it all sounds like black magic.
+Then on November 2, a blogpost from MIT CSAIL made the rounds with a claim that isn’t too far off. The authors handed GPT-6 Astra the weights of a small open model, Qwen3.5-0.8B, and asked it to make the model better at math without any training. Astra traced Qwen’s habit of thinking in circles to a single direction in two MLP layers, hand-edited 0.016% of the weights, and MATH-500 accuracy jumped from 7.9% to 48.1%. The authors called this Weight-Space Programming and predicted that network weights will soon be natively optimized by LLMs that reason about them.
+The pushback came within a day. Matthew Honnibal pointed out that the no-tools, weights-only setting applied to toy networks, not to the Qwen result. Sean Goedecke argued that nothing here is superhuman. Mikhail Belkin’s group showed that the magic edit is activation steering in disguise. And a survey of the first 70 follow-up reports found that simply turning off Qwen’s thinking mode recovers 94% of the gain, no weights changed. The hype cooled about as fast as it had heated up.
+About three weeks later, Pinterest published Weight Coding, where an Opus 5.5 agent directly edits the weights of a production two-tower retrieval model. No backprop on the target model, yet offline recall@10 went up by about 15 points, and week-long A/B tests showed real engagement lifts (e.g., &#43;8.4% to &#43;10.7% saves per user from the edited retrieval source).">
 
 <link rel="canonical" href="http://localhost:1313/posts/llm_weights_editing/" />
 
@@ -46,7 +55,21 @@ TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. E
       <script src="/js/main.js" defer></script>
   
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js"></script>
 
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false}
+            ]
+        });
+    });
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org/",
@@ -64,18 +87,18 @@ TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. E
   },
   "copyrightNotice": "Yuan Meng",
   "datePublished": "2026-11-30",
-  "description": "vision repairing himself\nTL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. Each edited parameter has a known role in a cosine retrieval model, and measured recall decides its value. MIT’s edit is one fix to one pathology in a small language model, chosen by the LLM from at most 50 rounds of feedback.",
-  "headline": "Direct LLM Weight Editing: Black Magic or the Future?",
+  "description": " When One Model Operates on Another In Marvel’s VisionQuest, Vision carries five of Tony Stark’s old AIs around in his head — J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., DUM-E, and U (six with Ultron) (sidenote: Ultron lives in there too, but as a prisoner, so I'm not counting him as support staff.) . Each has a day job in his “Mindspace”, from security to general maintenance to tactical ops, and Vision can call on them to repair damage, pick up new abilities, or reason more deeply than he could alone. A mind that gets patched by other AIs living inside it — it all sounds like black magic.\nThen on November 2, a blogpost from MIT CSAIL made the rounds with a claim that isn’t too far off. The authors handed GPT-6 Astra the weights of a small open model, Qwen3.5-0.8B, and asked it to make the model better at math without any training. Astra traced Qwen’s habit of thinking in circles to a single direction in two MLP layers, hand-edited 0.016% of the weights, and MATH-500 accuracy jumped from 7.9% to 48.1%. The authors called this Weight-Space Programming and predicted that network weights will soon be natively optimized by LLMs that reason about them.\nThe pushback came within a day. Matthew Honnibal pointed out that the no-tools, weights-only setting applied to toy networks, not to the Qwen result. Sean Goedecke argued that nothing here is superhuman. Mikhail Belkin’s group showed that the magic edit is activation steering in disguise. And a survey of the first 70 follow-up reports found that simply turning off Qwen’s thinking mode recovers 94% of the gain, no weights changed. The hype cooled about as fast as it had heated up.\nAbout three weeks later, Pinterest published Weight Coding, where an Opus 5.5 agent directly edits the weights of a production two-tower retrieval model. No backprop on the target model, yet offline recall@10 went up by about 15 points, and week-long A/B tests showed real engagement lifts (e.g., +8.4% to +10.7% saves per user from the edited retrieval source).",
+  "headline": "Direct Weight Editing by LLMs: Black Magic or the Future?",
   "isPartOf": {
     "@id": "http://localhost:1313/posts/",
     "@type": "Blog",
     "name": "Posts"
   },
   "mainEntityOfPage": "http://localhost:1313/posts/llm_weights_editing/",
-  "name": "Direct LLM Weight Editing: Black Magic or the Future?",
-  "timeRequired": "PT5M",
+  "name": "Direct Weight Editing by LLMs: Black Magic or the Future?",
+  "timeRequired": "PT19M",
   "url": "http://localhost:1313/posts/llm_weights_editing/",
-  "wordCount": 929
+  "wordCount": 3958
 }
 </script>
 
@@ -111,14 +134,14 @@ TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. E
       <main class="prose prose-slate relative md:prose-lg prose-h1:text-[2em]" id="maincontent">
         <article class="main">
     <header>
-      <h1 class="!mb-1">Direct LLM Weight Editing: Black Magic or the Future?</h1><div class="flex flex-row items-center space-x-4">
+      <h1 class="!mb-1">Direct Weight Editing by LLMs: Black Magic or the Future?</h1><div class="flex flex-row items-center space-x-4">
           <time class="text-sm italic opacity-80" datetime="2026-11-30T00:00:00&#43;00:00">November 30, 2026</time>
         </div>
     </header>
 
     
     
-      Reading time: 5 minutes
+      Reading time: 19 minutes
     
 
     
@@ -131,10 +154,30 @@ TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. E
         <nav id="TableOfContents" class="toc-content">
           <nav id="TableOfContents">
   <ul>
-    <li><a href="#tldr">TL;DR</a></li>
-    <li><a href="#side-by-side">Side by Side</a></li>
-    <li><a href="#what-the-pinterest-edits-mean">What the Pinterest Edits Mean</a></li>
-    <li><a href="#caveats-on-the-pinterest-result">Caveats on the Pinterest Result</a></li>
+    <li><a href="#when-one-model-operates-on-another">When One Model Operates on Another</a></li>
+    <li><a href="#what-did-the-two-papers-actually-do">What Did the Two Papers Actually Do?</a>
+      <ul>
+        <li><a href="#mit-sparks-of-weight-space-programming">MIT: Sparks of Weight-Space Programming</a></li>
+        <li><a href="#pinterest-weight-coding">Pinterest: Weight Coding</a></li>
+      </ul>
+    </li>
+    <li><a href="#why-did-pinterests-edits-land">Why Did Pinterest&rsquo;s Edits Land?</a>
+      <ul>
+        <li><a href="#measured-not-divined">Measured, Not Divined</a></li>
+        <li><a href="#the-knobs-mean-something">The Knobs Mean Something</a></li>
+        <li><a href="#retrieval-forgives-generation-doesnt">Retrieval Forgives, Generation Doesn&rsquo;t</a></li>
+        <li><a href="#a-real-baseline-and-real-holdouts">A Real Baseline and Real Holdouts</a></li>
+        <li><a href="#same-limit-though">Same Limit, Though</a></li>
+        <li><a href="#so-when-is-an-llm-weight-edit-worth-trying">So When Is an LLM Weight Edit Worth Trying?</a></li>
+      </ul>
+    </li>
+    <li><a href="#where-does-this-go-next">Where Does This Go Next?</a>
+      <ul>
+        <li><a href="#old-ideas-new-operator">Old Ideas, New Operator</a></li>
+        <li><a href="#where-id-try-it-next">Where I&rsquo;d Try It Next</a></li>
+        <li><a href="#how-not-to-do-it">How Not to Do It</a></li>
+      </ul>
+    </li>
     <li><a href="#references">References</a></li>
   </ul>
 </nav>
@@ -162,11 +205,10 @@ TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. E
 
     
     <div class="content">
-      <p>vision repairing himself</p>
-<h2 id="tldr" class="scroll-mt-8 group">
-  TL;DR
+      <h2 id="when-one-model-operates-on-another" class="scroll-mt-8 group">
+  When One Model Operates on Another
   
-    <a href="#tldr"
+    <a href="#when-one-model-operates-on-another"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -188,18 +230,251 @@ TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. E
     </a>
   
 </h2>
-<p>Pinterest&rsquo;s edits are more meaningful and more effective than MIT&rsquo;s. Each edited parameter has a known role in a cosine retrieval model, and measured recall decides its value. MIT&rsquo;s edit is one fix to one pathology in a small language model, chosen by the LLM from at most 50 rounds of feedback.</p>
+<!-- TODO: figure of Vision repairing himself -->
+<p>In Marvel&rsquo;s <em>VisionQuest</em>, Vision carries five of Tony Stark&rsquo;s old AIs around in his head &mdash; J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., DUM-E, and U <span class="sidenote">
+  <input
+    aria-label="Show sidenote"
+    type="checkbox"
+    id="sidenote-checkbox-01"
+    class="sidenote-checkbox hidden"
+  />
+  <label
+    tabindex="0"
+    role="mark"
+    aria-details="sidenote-01"
+    for="sidenote-checkbox-01"
+    class="sidenote-mark"
+    >(six with Ultron)</label
+  >
+  <small id="sidenote-01" class="sidenote-content">
+    <span class="sr-only"> (sidenote: </span>Ultron lives in there too, but as a prisoner, so I'm not counting him as support staff.<span class="sr-only">)</span>
+  </small>
+</span>
+. Each has a day job in his &ldquo;Mindspace&rdquo;, from security to general maintenance to tactical ops, and Vision can call on them to repair damage, pick up new abilities, or reason more deeply than he could alone. A mind that gets patched by other AIs living inside it &mdash; it all sounds like black magic.</p>
+<p>Then on November 2, a <a href="https://rikiyat.github.io/blog/weight-space-programming/">blogpost</a> from MIT CSAIL made the rounds with a claim that isn&rsquo;t too far off. The authors handed GPT-6 Astra the weights of a small open model, Qwen3.5-0.8B, and asked it to make the model better at math without any training. Astra traced Qwen&rsquo;s habit of thinking in circles to a single direction in two MLP layers, hand-edited 0.016% of the weights, and MATH-500 accuracy jumped from 7.9% to 48.1%. The authors called this <em>Weight-Space Programming</em> and predicted that network weights will soon be natively optimized by LLMs that reason about them.</p>
+<p>The pushback came within a day. Matthew Honnibal <a href="https://honnibal.dev/blog/astra-read-write-misleading">pointed out</a> that the no-tools, weights-only setting applied to toy networks, not to the Qwen result. Sean Goedecke <a href="https://www.seangoedecke.com/llms-are-not-superhuman-at-reading-and-writing-neural-network-weights/">argued</a> that nothing here is superhuman. Mikhail Belkin&rsquo;s group <a href="https://www.lesswrong.com/posts/PD8Hmzro4N3piJSMP/a-closer-look-at-sparks-of-weight-space-programming">showed</a> that the magic edit is activation steering in disguise. And a <a href="https://www.preprints.org/manuscript/202611.2644">survey</a> of the first 70 follow-up reports found that simply turning off Qwen&rsquo;s thinking mode recovers 94% of the gain, no weights changed. The hype cooled about as fast as it had heated up.</p>
+<p>About three weeks later, Pinterest published <a href="https://arxiv.org/abs/2611.29613"><em>Weight Coding</em></a>, where an Opus 5.5 agent directly edits the weights of a <em>production</em> two-tower retrieval model. No backprop on the target model, yet offline recall@10 went up by about 15 points, and week-long A/B tests showed real engagement lifts (e.g., +8.4% to +10.7% saves per user from the edited retrieval source).</p>
+<p>So is letting an LLM directly edit another model&rsquo;s weights black magic, or a legit future direction? And why did Pinterest&rsquo;s version make it to production when MIT&rsquo;s headline result deflated within weeks? In this post, let&rsquo;s go through what each paper did, how each measured its gain, and when this trick is worth trying 👀.</p>
+<h2 id="what-did-the-two-papers-actually-do" class="scroll-mt-8 group">
+  What Did the Two Papers Actually Do?
+  
+    <a href="#what-did-the-two-papers-actually-do"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h2>
+<h3 id="mit-sparks-of-weight-space-programming" class="scroll-mt-8 group">
+  MIT: Sparks of Weight-Space Programming
+  
+    <a href="#mit-sparks-of-weight-space-programming"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p>First things first: the MIT piece is a blogpost rather than a peer-reviewed paper, and every experiment uses a single &ldquo;programmer&rdquo;, GPT-6 Astra. The core idea, <em>Weight-Space Programming</em> (WSP), &ldquo;treats a network&rsquo;s weights like a program written in a programming language&rdquo; &mdash; something an LLM can read to understand what a network computes and edit to change it, rather than leaving every change to an optimizer. The eight experiments come in three flavors:</p>
 <ul>
-<li><strong>Meaningful.</strong> Every useful Pinterest edit touches an aggregation parameter: one that sets how much an already-computed signal counts, or where the origin of the embedding space sits. Under cosine scoring these map to retrieval concepts such as an item prior or an evidence weight.</li>
-<li><strong>Effective.</strong> The agent&rsquo;s loop scored about 190,000 search candidates and more than 2,000 edit configurations with a cached, forward-only evaluator. The LLM picks the sites and an evolution strategy searches the values.</li>
-<li><strong>Helped by the task.</strong> Cosine top-k retrieval ignores output scale and runs in one forward pass, so the response to an edit is graded. A sampled language model feeds its output back in, so MIT&rsquo;s gain comes from removing one loop, and decoding settings move the same number: in one replication the unedited model scored 7.8% on MATH-500 at temperature 0.6 and 19.6% at 1.0.</li>
-<li><strong>Validated.</strong> Pinterest edits the shipped model, holds out days, and ran week-long A/B tests at about 10M users per arm. MIT reports no steering or fine-tuning baseline, and a later survey preprint found that turning thinking off recovers 94% of the gain.</li>
-<li><strong>Same limit.</strong> Both results remove an obstacle. Neither adds a capability, and neither shows that the LLM understands weights.</li>
+<li><strong>Reading weights</strong>: Given all 17,253 weights of a small PPO policy as plain text, Astra named the game it was trained on, for all four games (Exp 1). It also worked out which shape a tiny diffusion model generates (Exp 2) and, from just the four middle blocks of a small Transformer, which language it was trained on and which heads do the copying (Exp 3). Reading has limits, though: asked which of two Gemma 3 270M fine-tunes was the sycophant, Astra failed in all 4 attempts from weights alone and only got there once it could look at attention patterns (Exp 7).</li>
+<li><strong>Writing weights</strong>: Given only the rules and source code of three MinAtar games, Astra wrote policy weights from scratch in a single reply &mdash; no data, no gradients, no rollouts. On Breakout it scored 517.4 vs. 25.3 for PPO trained for 500M steps; on Seaquest and Asterix it landed between PPO-100M and PPO-500M (Exp 5). With up to 50 forward passes of feedback, it also wrote a 1.48M-parameter 9×9 Go network that beat a PPO baseline (Exp 6).</li>
+<li><strong>Fixing weights</strong>: Shown one failed episode of a PPO policy that gets stuck driving a car up a ramp, Astra explained the bug and edited 3.5% of the weights in one reply, taking success from 0 of 256 episodes to 1,024 of 1,024 (Exp 4). And then the headline: fixing Qwen (Exp 8).</li>
 </ul>
-<h2 id="side-by-side" class="scroll-mt-8 group">
-  Side by Side
+<p>For the Qwen experiment, Astra got a Python kernel over the weights (no GPU), practice problems from the GSM8K and MATH training sets, and a budget of 10, 25, or 50 <span class="sidenote">
+  <input
+    aria-label="Show sidenote"
+    type="checkbox"
+    id="sidenote-checkbox-02"
+    class="sidenote-checkbox hidden"
+  />
+  <label
+    tabindex="0"
+    role="mark"
+    aria-details="sidenote-02"
+    for="sidenote-checkbox-02"
+    class="sidenote-mark"
+    >forward passes</label
+  >
+  <small id="sidenote-02" class="sidenote-content">
+    <span class="sr-only"> (sidenote: </span>One "forward pass" here is a whole batch: answers to up to 512 practice problems.<span class="sr-only">)</span>
+  </small>
+</span>
+. No gradients, no training. It noticed that the base model loops in thinking mode (85 of its first 96 practice answers ran into the 32,768-token limit), traced the loop to one direction written by the MLPs in layers 15 and 19, and subtracted that direction from 64 output columns in each layer &mdash; 131,072 weights, or 0.016% of the model.</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Qwen3.5-0.8B</th>
+          <th style="text-align: left">MATH-500</th>
+          <th style="text-align: left">GSM8K</th>
+          <th style="text-align: left">IFEval</th>
+          <th style="text-align: left">Hit token limit</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">Base</td>
+          <td style="text-align: left">7.9%</td>
+          <td style="text-align: left">13.8%</td>
+          <td style="text-align: left">21.0%</td>
+          <td style="text-align: left">93.0%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Edited, 10 passes</td>
+          <td style="text-align: left">12.3%</td>
+          <td style="text-align: left">25.7%</td>
+          <td style="text-align: left">49.0%</td>
+          <td style="text-align: left">87.2%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Edited, 25 passes</td>
+          <td style="text-align: left">14.1%</td>
+          <td style="text-align: left">25.1%</td>
+          <td style="text-align: left">39.9%</td>
+          <td style="text-align: left">86.4%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Edited, 50 passes</td>
+          <td style="text-align: left">48.1%</td>
+          <td style="text-align: left">67.1%</td>
+          <td style="text-align: left">62.3%</td>
+          <td style="text-align: left">33.1%</td>
+      </tr>
+  </tbody>
+</table>
+<p>How was the gain measured? Base vs. edited under the same decoding settings (thinking on, temperature 0.6, 32,768-token cap), on benchmarks Astra never saw. Fair enough, but two things jump out. First, the only baseline is the unedited model: no fine-tuning, no steering vector, no &ldquo;just turn thinking off&rdquo;. Second, the math gain is nearly a step function of loop removal. With 10 or 25 passes, 86–87% of answers still hit the token limit and MATH-500 creeps from 7.9% to 12–14%; only at 50 passes do most loops go away and the score takes off. The authors&rsquo; own negative result tells the same story: on Gemma 3 270M, which rarely loops, no edit moved MATH-500 by more than about a point. The edit removed an obstacle; it didn&rsquo;t add an ability.</p>
+<p>Follow-up work then filled in the missing baselines:</p>
+<ul>
+<li><strong>It&rsquo;s a steering vector</strong>: The edit is rank-1, so all it does is push the residual stream along one direction at every token, $x \leftarrow x + Wh + (v^\top h) u$. In <a href="https://nathan.rs/posts/weight-space-lp/">one write-up</a>, a constant steering vector at the same two layers, with no weight edit at all, scores 50.8 on MATH-500 vs. 50.0 for Astra&rsquo;s edit.</li>
+<li><strong>Decoding settings move the same number</strong>: In <a href="https://arxiv.org/abs/2611.20953">Kundu&rsquo;s replication</a>, the <em>unedited</em> model scores 7.8% on MATH-500 at temperature 0.6 (MIT&rsquo;s setting) but 19.6% at 1.0 (the model card&rsquo;s setting for thinking mode). An edit that only rescales the final norm, which acts like a temperature change, already gets to 20.9–22.1%.</li>
+<li><strong>Thinking mode is the precondition</strong>: With thinking off, the base model stops looping (0 of 256 answers hit the limit in the same replication), and the survey found this alone recovers 94% of the gain.</li>
+<li><strong>&ldquo;Reading&rdquo; is shallower than it sounds</strong>: An <a href="https://arxiv.org/abs/2611.08070">audit</a> of zero-shot weight reading found it&rsquo;s better described as local arithmetic plus dataset priors than as tracing a computation through the network.</li>
+</ul>
+<h3 id="pinterest-weight-coding" class="scroll-mt-8 group">
+  Pinterest: Weight Coding
   
-    <a href="#side-by-side"
+    <a href="#pinterest-weight-coding"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p>The Pinterest paper <span class="sidenote">
+  <input
+    aria-label="Show sidenote"
+    type="checkbox"
+    id="sidenote-checkbox-03"
+    class="sidenote-checkbox hidden"
+  />
+  <label
+    tabindex="0"
+    role="mark"
+    aria-details="sidenote-03"
+    for="sidenote-checkbox-03"
+    class="sidenote-mark"
+    >never mentions</label
+  >
+  <small id="sidenote-03" class="sidenote-content">
+    <span class="sr-only"> (sidenote: </span>As far as I can tell, it doesn't cite the MIT post at all. Its related work is knowledge editing, weight arithmetic, activation steering, and evolution strategies.<span class="sr-only">)</span>
+  </small>
+</span>
+ weight-space programming and makes a much humbler claim: you can keep <em>evolving</em> a production recommender after training by having an agent propose weight edits and letting an evaluator decide which ones stay.</p>
+<p><strong>The setup</strong>: The agent is Opus 5.5 (with Max thinking) in a sandboxed shell, with access to the production code repo, training platform, and model artifacts. Engineers set the goals and approve what ships. The main target is the 147M-parameter two-tower retriever behind Image Search. On the query side, 35 tokens (user, query Pin, context) go through a two-layer <a href="https://arxiv.org/abs/2203.11014">DHEN</a> &mdash; each layer sums a couple of interaction branches (attention, MLP, <a href="https://arxiv.org/abs/2102.07619">MaskNet</a>) with a shortcut, then applies LayerNorm &mdash; followed by a final MLP with three L2-normalized output heads. Query and Pin embeddings are scored by cosine similarity.</p>
+<p><strong>The loop</strong>: scan 👉 filter 👉 edit or search 👉 validate.</p>
+<ol>
+<li><strong>Scan</strong>: Try simple edit primitives (rescale, reset, remove, compress, interpolate, steer) on one module group at a time &mdash; 1,258 edits across 130 module groups in the first pass.</li>
+<li><strong>Filter</strong>: Drop any edit whose effect flips sign on another day of data.</li>
+<li><strong>Edit or search</strong>: When the agent has a hypothesis about <em>where</em> to edit but not <em>what value</em> to use, it launches an evolution strategy over a few thousand scalars.</li>
+<li><strong>Validate</strong>: Score the survivors on held-out days that &ldquo;never guide iteration&rdquo;, then let engineers decide what goes to A/B.</li>
+</ol>
+<p>What makes this affordable is an edit-evaluate engine that the agent built for itself: run the production model once on the evaluation data, cache embeddings and intermediate outputs, then for each candidate rewrite parameters in GPU memory and recompute only what sits downstream. Forward passes only. In total the agent scored 2,000+ edit configurations and about 190,000 search candidates, and the best model cost roughly a quarter of the GPU hours of the regular fine-tune.</p>
+<p><strong>What got edited</strong>: Every reported gain comes from the query tower. The encoders and the item tower are left alone.</p>
+<ul>
+<li><strong>LayerNorm gain (L0)</strong>: Sets how much the shortcut-carried tokens count against later branches. The trained gains ended up below their initial values, and resetting the L0 gain even lowers last-day <em>training</em> loss, from 1.300 to 1.015.</li>
+<li><strong>LayerNorm offset (L1)</strong>: A vector shared by every query, which pulls retrieval toward hub Pins. Resetting it together with the L0 gain changes just 128 values and adds 10.1 points of recall@10.</li>
+<li><strong>Token-mixing matrices</strong>: Weights that mix the 35 query-side tokens. Searching their 2,064 values adds 13.7 points; the search flattened token shares rather than changing their overall magnitude.</li>
+<li><strong>Branch output projections</strong>: On/off switches for the learned interaction branches. Zeroing all four <em>adds</em> 6.1 points, i.e., the trained branches were costing this metric.</li>
+<li><strong>Retrieval head bias</strong>: Adding the direction from the non-fresh to the fresh mean Pin embedding boosts fresh Pins. A single scalar moves the fresh share of the top 10 anywhere between 2% and 70%.</li>
+<li><strong>Head interpolation</strong>: Mixing in 20% of another head&rsquo;s weights blends two objectives.</li>
+</ul>
+<p>The wildest experiment: re-initialize the entire 13.6M-parameter DHEN <em>at random</em>, search only 2,448 mixing and LayerNorm values, and the model still beats production by 9.8 points. The knowledge sits in the encoders and the item index; the edits change how it&rsquo;s combined.</p>
+<p><strong>How the gain was measured</strong>: Offline, the metric is recall@10 against a fixed corpus. The agent iterates on a dev day, filter days weed out unstable edits, and held-out days give the final number: about +15 points, or <span class="sidenote">
+  <input
+    aria-label="Show sidenote"
+    type="checkbox"
+    id="sidenote-checkbox-04"
+    class="sidenote-checkbox hidden"
+  />
+  <label
+    tabindex="0"
+    role="mark"
+    aria-details="sidenote-04"
+    for="sidenote-checkbox-04"
+    class="sidenote-mark"
+    >&#43;24% relative</label
+  >
+  <small id="sidenote-04" class="sidenote-content">
+    <span class="sr-only"> (sidenote: </span>The paper is slightly inconsistent here: the abstract says 15.0 points on held-out days, while Section 4.4.3 reports 15.0 on the production evaluator and 15.7 on held-out days.<span class="sr-only">)</span>
+  </small>
+</span>
+, for the best combination of edits. Online, each arm got about 10M users for about a week on the main two-tower retrieval source. Six &ldquo;all-engagement&rdquo; arms raised closeups per impression, and the online lift tracked the offline recall gain with a Pearson correlation of 0.97. Three save-oriented arms raised saves per user by 8.4% to 10.7%.</p>
+<p><strong>The fine print</strong>:</p>
+<ul>
+<li><strong>Nobody isolated the agent</strong>: There&rsquo;s no control with random edits, an automated scan, or plain evolution strategies, and fine-tuning shows up only as a GPU-cost comparison, never a recall comparison.</li>
+<li><strong>Online wins come with trade-offs</strong>: The saves numbers are source-level, and those arms lost 14.6% to 24.9% of long clicks. Several all-engagement arms lost saves and fresh share.</li>
+<li><strong>Edits are fragile</strong>: 23% of edits that moved dev-day recall by more than a point flipped sign on another day, and searched edits gave back 4.5 points on average from dev to held-out days.</li>
+<li><strong>Gains shrink elsewhere</strong>: The same recipe yields +2.31 pp unordered recall@1 on <a href="https://arxiv.org/abs/2504.10507">PinRec</a>, Pinterest&rsquo;s generative retriever, and +0.53% utility NDCG on the 1.37B-parameter ranker.</li>
+</ul>
+<h2 id="why-did-pinterests-edits-land" class="scroll-mt-8 group">
+  Why Did Pinterest&rsquo;s Edits Land?
+  
+    <a href="#why-did-pinterests-edits-land"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -221,6 +496,7 @@ TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. E
     </a>
   
 </h2>
+<p>Here are the two side by side:</p>
 <table>
   <thead>
       <tr>
@@ -287,10 +563,203 @@ TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. E
       </tr>
   </tbody>
 </table>
-<h2 id="what-the-pinterest-edits-mean" class="scroll-mt-8 group">
-  What the Pinterest Edits Mean
+<p>Staring at this table, I see four differences that matter.</p>
+<h3 id="measured-not-divined" class="scroll-mt-8 group">
+  Measured, Not Divined
   
-    <a href="#what-the-pinterest-edits-mean"
+    <a href="#measured-not-divined"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p>In the Qwen experiment, the LLM chooses both <em>where</em> to edit and <em>what values</em> to write, with at most 50 rounds of feedback (and zero in the weight-reading experiments). That only works if the LLM truly understands what the weights are doing, which is exactly the claim the critics took apart.</p>
+<p>Pinterest splits the job. The LLM only proposes <em>where</em> to look and which primitive to try; the values come from measurement. When a hypothesis names a site but not a number, an evolution strategy fills it in: perturb a few thousand scalars with 16 antithetic noise pairs per step, rank the 32 candidates by recall, and repeat (150 steps for the mixing matrices). The agent never has to understand the weights. It needs decent hunches and an evaluator that&rsquo;s hard to fool.</p>
+<h3 id="the-knobs-mean-something" class="scroll-mt-8 group">
+  The Knobs Mean Something
+  
+    <a href="#the-knobs-mean-something"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p>The two-tower model scores by cosine similarity, so only the <em>direction</em> of the query embedding matters. That immediately tells us which simple edits can and can&rsquo;t do anything:</p>
+<ul>
+<li><strong>Cancel out</strong>: temperature, scaling the final head weights and bias together, or uniformly rescaling anything that feeds straight into a LayerNorm.</li>
+<li><strong>Re-weight the parts</strong>: branch output projections, token-mixing matrices, LayerNorm gains, head interpolation. These decide how much each already-computed signal counts.</li>
+<li><strong>Shift the origin</strong>: LayerNorm offsets and the shared head bias (steering vectors included). These add the same vector to every query.</li>
+<li><strong>Neither</strong>: the dense matrices inside the attention, MLP, and MaskNet branches, the embedding tables, the encoders. These hold what the model knows and have no scalar handle.</li>
+</ul>
+<p>Every useful Pinterest edit lives in the middle two buckets. I&rsquo;d call them <em>aggregation parameters</em>, and each maps to something recsys folks already reason about daily: an offset shared by all queries is an item prior (hello, popularity bias and <a href="https://arxiv.org/abs/2007.07314">logit adjustment</a>), mixing weights are evidence weights over input features, a head-bias shift is an attribute boost, and head interpolation is an objective blend. Astra&rsquo;s Qwen edit turns out to be an origin shift too (a steering vector), but in a model where nobody can tell you what that direction <em>means</em> beyond &ldquo;loops less&rdquo;.</p>
+<h3 id="retrieval-forgives-generation-doesnt" class="scroll-mt-8 group">
+  Retrieval Forgives, Generation Doesn&rsquo;t
+  
+    <a href="#retrieval-forgives-generation-doesnt"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p>Top-k retrieval over a fixed corpus is an open-loop problem: one forward pass, one ranking, and scale doesn&rsquo;t matter. Nudge a knob a little and recall moves a little, which is why a dumb search can climb it.</p>
+<p>A language model samples from $\text{softmax}(z/T)$ and feeds each sample back in, so logit scale <em>is</em> temperature and margins matter at every step. A thinking loop is a margin phenomenon: it lasts as long as the per-step probability of continuing the cycle stays near 1. That makes the response to an edit look like a cliff (the 10- and 25-pass edits barely dented the loops; the 50-pass edit removed most of them), and it means decoding settings can move the same number &mdash; the 7.8% vs. 19.6% above.</p>
+<p>The Pinterest paper even has an <span class="sidenote">
+  <input
+    aria-label="Show sidenote"
+    type="checkbox"
+    id="sidenote-checkbox-05"
+    class="sidenote-checkbox hidden"
+  />
+  <label
+    tabindex="0"
+    role="mark"
+    aria-details="sidenote-05"
+    for="sidenote-checkbox-05"
+    class="sidenote-mark"
+    >accidental control</label
+  >
+  <small id="sidenote-05" class="sidenote-content">
+    <span class="sr-only"> (sidenote: </span>Not a clean one: PinRec differs from the two-tower in architecture, training, and metric.<span class="sr-only">)</span>
+  </small>
+</span>
+. PinRec is also a retriever, but an autoregressive, generative one. Resetting its LayerNorm gains &mdash; the same kind of edit that paid off on the two-tower &mdash; <em>cost</em> 8.8 points of recall@10, and the edits that survived were worth a modest +2.31 pp.</p>
+<h3 id="a-real-baseline-and-real-holdouts" class="scroll-mt-8 group">
+  A Real Baseline and Real Holdouts
+  
+    <a href="#a-real-baseline-and-real-holdouts"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p>Pinterest edits the model it already ships, one fine-tuned on 320M Image Search engagement logs. Gains have to survive filter days, held-out days, and then a week of live traffic. MIT&rsquo;s baseline is a tiny model in a configuration where 93% of its answers never finish. Fixing a broken baseline makes for a great demo, but any other fix for the same breakage (a decoding flag, a steering vector) earns most of the same credit.</p>
+<h3 id="same-limit-though" class="scroll-mt-8 group">
+  Same Limit, Though
+  
+    <a href="#same-limit-though"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p>Before we crown Pinterest: both results are obstacle removal. MIT removed a loop. Pinterest removed what looks like an optimization artifact &mdash; LayerNorm gains that training had shrunk below init, interaction branches that were net-negative for recall &mdash; plus a mismatch between what the model was trained for and what the evaluator rewards. Neither edit taught a model anything it didn&rsquo;t already know, and neither shows that the LLM <em>understands</em> weights.</p>
+<h3 id="so-when-is-an-llm-weight-edit-worth-trying" class="scroll-mt-8 group">
+  So When Is an LLM Weight Edit Worth Trying?
+  
+    <a href="#so-when-is-an-llm-weight-edit-worth-trying"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p>My takeaways:</p>
+<ul>
+<li><strong>There&rsquo;s slack in the &ldquo;how much&rdquo; parameters</strong>: The model was trained on one objective and is judged on another (a foundation model adapted to a surface, a new business goal), or a single training schedule left norms, offsets, and branch strengths out of balance.</li>
+<li><strong>Evaluation is cheap and hard to fool</strong>: Forward-only, cacheable, with an offline metric that tracks online. Retrieval and other single-pass scorers qualify; long sampled generations mostly don&rsquo;t.</li>
+<li><strong>The LLM picks where, a search picks what</strong>: Treat the agent as a hypothesis generator and harness builder, not an oracle.</li>
+<li><strong>You hold out like you mean it</strong>: Separate days for iterating, filtering, and reporting, then A/B.</li>
+<li><strong>You&rsquo;re after unlocking, not teaching</strong>: If the capability isn&rsquo;t already in the weights, go train.</li>
+</ul>
+<h2 id="where-does-this-go-next" class="scroll-mt-8 group">
+  Where Does This Go Next?
+  
+    <a href="#where-does-this-go-next"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -312,20 +781,10 @@ TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. E
     </a>
   
 </h2>
-<p>All reported gains come from the query tower. The encoders and the item tower are untouched.</p>
-<ul>
-<li><strong>LayerNorm gain (L0).</strong> Sets how much the shortcut-carried tokens count against later branches. The trained gains ended below their initial values, and resetting the L0 gain lowers last-day training loss from 1.300 to 1.015.</li>
-<li><strong>LayerNorm offset (L1).</strong> A vector shared by every query, which pulls retrieval toward hub Pins. Resetting it together with the L0 gain changes 128 values and adds 10.1 points of recall@10.</li>
-<li><strong>Token-mixing matrices.</strong> Weights that mix the 35 query-side tokens. Searching their 2,064 values adds 13.7 points, and the search flattened token shares (normalized entropy from 0.94 to 0.97).</li>
-<li><strong>Branch output projections.</strong> Switches on the learned interaction branches. Zeroing all four adds 6.1 points, so the trained branches cost this metric.</li>
-<li><strong>Retrieval head bias.</strong> Adding the direction from the non-fresh to the fresh mean item embedding boosts fresh Pins. One scalar moves the fresh share of the top 10 between 2% and 70%.</li>
-<li><strong>Head interpolation.</strong> Mixing in 20% of another head&rsquo;s weights blends two objectives.</li>
-</ul>
-<p>With the 13.6M-parameter DHEN randomly re-initialized, a search over 2,448 mixing and LayerNorm values still beat production by 9.8 points. The knowledge sits in the encoders and the item index, and the edits change how it is combined.</p>
-<h2 id="caveats-on-the-pinterest-result" class="scroll-mt-8 group">
-  Caveats on the Pinterest Result
+<h3 id="old-ideas-new-operator" class="scroll-mt-8 group">
+  Old Ideas, New Operator
   
-    <a href="#caveats-on-the-pinterest-result"
+    <a href="#old-ideas-new-operator"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -346,13 +805,104 @@ TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. E
 
     </a>
   
-</h2>
+</h3>
+<p>Almost every individual edit in these two papers has a long history:</p>
 <ul>
-<li>The agent&rsquo;s own contribution is unmeasured. The paper has no control with random edits, an automated scan, or a plain evolution strategy.</li>
-<li>Online gains are source-level and come with trade-offs. The save-objective arms gained 8.4 to 10.7% saves per user and lost 14.6 to 24.9% of long clicks.</li>
-<li>23% of edits that moved dev-day recall by more than a point reversed sign on another day, and searched edits lost 4.5 points on average from dev to held-out days.</li>
-<li>The meaning assigned to each parameter above is an interpretation. The paper does not name the 35 tokens or map the three heads to engagement types.</li>
+<li><strong>Model editing</strong>: <a href="https://arxiv.org/abs/2202.05262">ROME</a> and <a href="https://arxiv.org/abs/2210.07229">MEMIT</a> rewrite facts in LLMs with rank-one updates to MLP weights. Astra&rsquo;s Qwen fix has the same shape, aimed at a behavior instead of a fact.</li>
+<li><strong>Activation steering</strong>: <a href="https://arxiv.org/abs/2308.10248">ActAdd</a> steers by adding a vector to the residual stream, and <a href="https://arxiv.org/abs/2406.11717">Arditi et al. (2024)</a> showed refusal is mediated by a single direction that can be ablated straight out of the weights. Replace &ldquo;refusal&rdquo; with &ldquo;looping&rdquo; and you have Exp 8.</li>
+<li><strong>Weight arithmetic</strong>: <a href="https://arxiv.org/abs/2203.05482">Model soups</a> and <a href="https://arxiv.org/abs/2212.04089">task arithmetic</a> average and add weights across checkpoints. That&rsquo;s Pinterest&rsquo;s &ldquo;interpolate&rdquo; primitive.</li>
+<li><strong>Tuning only the small knobs</strong>: <a href="https://arxiv.org/abs/2106.10199">BitFit</a> trains only biases and <a href="https://arxiv.org/abs/2205.05638">(IA)³</a> only rescaling vectors. <a href="https://arxiv.org/abs/2003.00152">Frankle et al. (2021)</a> went further and trained <em>only</em> BatchNorm gains and offsets on top of random features, getting surprisingly far &mdash; the random-DHEN experiment is its recsys cousin.</li>
+<li><strong>Gradient-free optimization</strong>: <a href="https://arxiv.org/abs/1703.03864">Evolution strategies</a> and forward-only fine-tuning like <a href="https://arxiv.org/abs/2305.17333">MeZO</a>. Pinterest&rsquo;s search step is ES in a subspace an agent picked.</li>
+<li><strong>Interpretability</strong>: Reading weights is the <a href="https://distill.pub/2020/circuits/zoom-in/">circuits</a> agenda, and writing them by hand is what <a href="https://arxiv.org/abs/2301.05062">Tracr</a> does when it compiles programs into Transformer weights. A month before the MIT post, <a href="https://arxiv.org/abs/2610.07334">Weight Oracles</a> trained LLMs to read weights and found the bottleneck isn&rsquo;t access to the weights but composing many steps of computation in one go.</li>
 </ul>
+<p>So the edits aren&rsquo;t new. What&rsquo;s new is the <em>operator</em>: a coding agent that can pull from all of these toolboxes, write its own evaluation harness, and run thousands of hypotheses for a fraction of one fine-tune.</p>
+<h3 id="where-id-try-it-next" class="scroll-mt-8 group">
+  Where I&rsquo;d Try It Next
+  
+    <a href="#where-id-try-it-next"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<ul>
+<li><strong>A post-training &ldquo;lint&rdquo; pass for recommenders</strong>: After every fine-tune, have an agent scan norms, offsets, and branch strengths for the kind of imbalance Pinterest found. It&rsquo;s cheap, and the worst case is finding nothing.</li>
+<li><strong>Steering toward business goals</strong>: Fresh content, shoppable items, a new surface. If one scalar on a head bias can move fresh share from 2% to 70%, that&rsquo;s a far cheaper experiment than retraining <span class="sidenote">
+  <input
+    aria-label="Show sidenote"
+    type="checkbox"
+    id="sidenote-checkbox-06"
+    class="sidenote-checkbox hidden"
+  />
+  <label
+    tabindex="0"
+    role="mark"
+    aria-details="sidenote-06"
+    for="sidenote-checkbox-06"
+    class="sidenote-mark"
+    >(or re-indexing)</label
+  >
+  <small id="sidenote-06" class="sidenote-content">
+    <span class="sr-only"> (sidenote: </span>My inference: since only the query tower changes, the item index should be reusable. The paper doesn't spell this out.<span class="sr-only">)</span>
+  </small>
+</span>
+.</li>
+<li><strong>Re-blending objectives</strong>: Interpolating multi-task heads to hit a different engagement mix without touching the encoders.</li>
+<li><strong>Debugging training itself</strong>: In PinRec, weight inspection turned up biases excluded from weight decay and late updates too small for bfloat16 to represent. That&rsquo;s a training bug report, written by reading weights.</li>
+<li><strong>Search-space design</strong>: Let the agent propose <em>which</em> few thousand parameters to tune, then hand them to whatever optimizer you like, gradients included.</li>
+<li><strong>Behavior patches for LLMs</strong>: Loops, refusals, verbosity &mdash; wherever a steering vector does the job. Just benchmark against the decoding-flag fix first.</li>
+</ul>
+<h3 id="how-not-to-do-it" class="scroll-mt-8 group">
+  How Not to Do It
+  
+    <a href="#how-not-to-do-it"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<ul>
+<li><strong>Don&rsquo;t trust the reading; trust the evaluator</strong>: An LLM&rsquo;s story about what a weight does is a hypothesis until a metric agrees.</li>
+<li><strong>Don&rsquo;t skip the boring baselines</strong>: Decoding settings, a steering vector, a fine-tune, random edits of the same size. If one of them matches your edit, you&rsquo;ve learned what the edit really is.</li>
+<li><strong>Don&rsquo;t start from a broken baseline</strong>: A model that loops 93% of the time makes anything look good.</li>
+<li><strong>Don&rsquo;t let the agent grade its own homework</strong>: One of Pinterest&rsquo;s diagnostic edits collapsed the item embeddings and <em>raised</em> recall@10 from 0.626 to 0.639 by exploiting ties, until tie-breaking was made pessimistic.</li>
+<li><strong>Don&rsquo;t stack edits blindly</strong>: Composing two good edits directly dropped the gain from 14.1 to 10.2 points; they had to be re-searched together.</li>
+<li><strong>Don&rsquo;t expect edits to travel</strong>: What helped the two-tower hurt PinRec, and edits need re-validation after every new checkpoint or data change.</li>
+<li><strong>Don&rsquo;t ask an edit to teach</strong>: Gemma didn&rsquo;t get better at math, and no amount of LayerNorm surgery will give a retriever features it never learned.</li>
+</ul>
+<p>Back to Vision. The AIs in his head don&rsquo;t make him someone else; they keep him running and rebalance what&rsquo;s already there. That&rsquo;s about where LLM weight editing stands today: less black magic, more a very fast maintenance crew &mdash; and for a production recommender, a good maintenance crew is nothing to sneeze at.</p>
 <h2 id="references" class="scroll-mt-8 group">
   References
   
@@ -381,11 +931,14 @@ TL;DR Pinterest’s edits are more meaningful and more effective than MIT’s. E
 <ol>
 <li>MIT&rsquo;s original post 👉 <a href="https://rikiyat.github.io/blog/weight-space-programming/"><em>Sparks of Weight-Space Programming</em></a> (2026) by Takehi et al., <em>MIT CSAIL</em>.</li>
 <li>Pinterest&rsquo;s paper 👉 <a href="https://arxiv.org/abs/2611.29613"><em>Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents</em></a> (2026) by Hou et al., <em>arXiv</em>.</li>
+<li>The &ldquo;it&rsquo;s misleading&rdquo; critique 👉 <a href="https://honnibal.dev/blog/astra-read-write-misleading"><em>The &ldquo;Astra can read and write weights to improve Qwen&rdquo; post is misleading</em></a> (2026) by Honnibal, blogpost.</li>
+<li>The &ldquo;not superhuman&rdquo; critique 👉 <a href="https://www.seangoedecke.com/llms-are-not-superhuman-at-reading-and-writing-neural-network-weights/"><em>LLMs are not superhuman at reading and writing neural network weights</em></a> (2026) by Goedecke, blogpost.</li>
+<li>The activation-steering reading 👉 <a href="https://www.lesswrong.com/posts/PD8Hmzro4N3piJSMP/a-closer-look-at-sparks-of-weight-space-programming"><em>A closer look at &ldquo;Sparks of Weight-Space Programming&rdquo;</em></a> (2026) by Wang et al., <em>LessWrong</em>.</li>
+<li>The weight-reading audit 👉 <a href="https://arxiv.org/abs/2611.08070"><em>Can an LLM Actually Reason and Program about Neural Network&rsquo;s Weights or is it just memorization on steroids?</em></a> (2026) by Ahmed, <em>arXiv</em>.</li>
 <li>The replication with the temperature comparison 👉 <a href="https://arxiv.org/abs/2611.20953"><em>Same Fix, Different Weights</em></a> (2026) by Kundu, <em>arXiv</em>.</li>
 <li>The steering-vector comparison 👉 <a href="https://nathan.rs/posts/weight-space-lp/"><em>Can a Linear Program Do Weight-Space Programming?</em></a> (2026), blogpost.</li>
 <li>The thinking-off result 👉 <a href="https://www.preprints.org/manuscript/202611.2644"><em>Weight-Space Programming with Large Language Models: A Survey</em></a> (2026) by Türkoğlu, <em>Preprints.org</em>.</li>
 </ol>
-
     </div>
   </article>
 

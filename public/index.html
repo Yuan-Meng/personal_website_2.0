@@ -15,6 +15,7 @@
 </title>
   <meta name="description" content="An ML engineer’s musings on machine learning and life…
 no pong intended 🏓 click/tap to begin • ⏸️ pause: space or button • 🔄 restart: R or button start pause restart will 0 : 0 vecna click/tap start " />
+<link rel="icon" href="/favicon.ico" />
 <meta property="og:url" content="http://localhost:1313/">
   <meta property="og:site_name" content="Yuan Meng">
   <meta property="og:title" content="Probably Approximately Correct">
@@ -513,20 +514,19 @@ document.addEventListener("DOMContentLoaded", function () {
           <header>
             <h3 class="text-lg font-semibold leading-none">
               <a
-                href="/posts/llm_weights_editing/"
+                href="/posts/llm_weight_editing/"
                 class="underline decoration-slate-300 decoration-2 underline-offset-4 hover:decoration-inherit"
-                >Direct LLM Weight Editing: Black Magic or the Future?</a
+                >Direct Weight Editing by LLMs: Black Magic or the Future?</a
               >
             </h3><time class="text-sm italic leading-5 opacity-80" datetime="2026-11-30T00:00:00&#43;00:00"
               >November 30, 2026</time
             >
           </header>
 
-          <div class="text-sm"><p>vision repairing himself</p>
-<h2 id="tldr" class="scroll-mt-8 group">
-  TL;DR
+          <div class="text-sm"><h2 id="model-led-model-evolution-fiction-or-reality" class="scroll-mt-8 group">
+  Model-Led Model Evolution: Fiction or Reality?
   
-    <a href="#tldr"
+    <a href="#model-led-model-evolution-fiction-or-reality"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -548,7 +548,12 @@ document.addEventListener("DOMContentLoaded", function () {
     </a>
   
 </h2>
-<p>Pinterest&rsquo;s edits are more meaningful and more effective than MIT&rsquo;s. Each edited parameter has a known role in a cosine retrieval model, and measured recall decides its value. MIT&rsquo;s edit is one fix to one pathology in a small language model, chosen by the LLM from at most 50 rounds of feedback.</p></div>
+<!-- TODO: figure of Vision repairing himself -->
+<p>In Marvel&rsquo;s <a href="https://en.wikipedia.org/wiki/VisionQuest"><em>VisionQuest</em></a>, Vision carries five of Tony Stark&rsquo;s old AIs around in his mindspace &mdash; J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., DUM-E, and U &mdash; and calls upon them to repair damage, gain new abilities, and reason more deeply about his own mind than he could alone. Patching and enhancing a model using another model sounds like black magic.</p>
+<figure><img src="https://cms.blavity.com/wp-content/uploads/2026/09/VisionQuest-2-1-scaled.jpg" width="800">
+</figure>
+
+<p>On November 2, a team from MIT CSAIL published a <a href="https://rikiyat.github.io/blog/weight-space-programming/">blogpost</a> showing just that ability &mdash; they handed GPT-6 Astra the weights of a small open model, Qwen3.5-0.8B, and asked it to make the latter better at math without any training. Astra traced Qwen&rsquo;s tendency to think in circles down to two MLP layers, hand-edited those layers that made up 0.016% of Qwen&rsquo;s weights, and improved its MATH-500 score from 7.9% to 48.1%. The authors called this technique <em>Weight-Space Programming</em> and predicted that network weights will soon be natively optimized by LLMs that reason about them. This post soon made rounds in the AI industry. The pushback came within a day.</p></div>
         </article>
       </li>
       <li class="mb-6">
